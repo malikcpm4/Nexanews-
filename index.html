@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>NEXA NEWS — تازہ خبریں</title>
+<style>
+:root{--navy:#101827;--navy2:#172338;--red:#e63946;--gold:#f4b942;--ink:#172033;--muted:#667085;--bg:#f3f5f8;--line:#e5e9f0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Nastaliq Urdu",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}.top{background:#0b1220;color:#dbe4f0;font-size:12px;padding:8px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:var(--navy);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:30px;font-weight:900;letter-spacing:1px}.brand span{color:var(--red)}.tag{font-size:12px;color:#b9c4d5;margin-top:4px}
+.search{display:flex;gap:6px}.search input{width:min(250px,45vw);padding:10px 12px;border:0;border-radius:8px;font-size:14px}.search button,.adminbtn{border:0;background:var(--red);color:#fff;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+nav{background:var(--navy2);padding:0 5%;display:flex;gap:4px;overflow:auto}nav button{background:none;color:#dce5f1;border:0;padding:14px 16px;white-space:nowrap;cursor:pointer;font-weight:bold}nav button.active,nav button:hover{background:var(--red);color:white}
+.breaking{background:var(--red);color:white;display:flex;align-items:center;gap:14px;padding:11px 5%;font-weight:bold}.breaking strong{background:#a91524;padding:5px 9px;border-radius:4px;white-space:nowrap}.ticker{overflow:hidden;white-space:nowrap;flex:1}.ticker span{display:inline-block;animation:move 22s linear infinite}@keyframes move{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.wrap{max-width:1200px;margin:24px auto;padding:0 18px}.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}.lead{min-height:300px;border-radius:14px;padding:24px;color:white;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.08)),linear-gradient(135deg,#304b70,#101827);position:relative;overflow:hidden}.lead:before{content:"NEXA";position:absolute;top:20px;left:25px;font-size:68px;font-weight:900;color:#ffffff18}.pill{background:var(--red);padding:6px 10px;border-radius:5px;font-size:12px;width:max-content}.lead h1{font-size:clamp(24px,4vw,38px);margin:12px 0}.lead p{color:#e1e7ef;line-height:1.8;margin:0}.side{display:grid;gap:12px}.side article{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:center}.side small,.meta{color:var(--muted);font-size:12px}.side h3{margin:8px 0 0;font-size:17px;line-height:1.6}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 14px;border-right:5px solid var(--red);padding-right:12px}.section-head h2{margin:0;font-size:22px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.thumb{height:125px;background:linear-gradient(135deg,#dce5f0,#9aadc5);display:grid;place-items:center;font-size:36px}.cardbody{padding:15px}.card h3{margin:8px 0;font-size:17px;line-height:1.6}.card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}.category{font-size:11px;color:var(--red);font-weight:bold}
+footer{margin-top:45px;background:var(--navy);color:#dbe4f0;padding:28px 5%;text-align:center}.empty{display:none;padding:25px;text-align:center;color:var(--muted)}
+/* admin */
+.modal{display:none;position:fixed;inset:0;background:#07101dcc;z-index:5;padding:18px;overflow:auto}.panel{max-width:560px;margin:5vh auto;background:white;border-radius:14px;padding:22px}.panel h2{margin-top:0}.panel input,.panel textarea,.panel select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid var(--line);border-radius:8px;font:inherit}.panel textarea{min-height:90px}.actions{display:flex;gap:8px;flex-wrap:wrap}.secondary{background:#e9edf3;color:#172033;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr}.lead{min-height:260px}.grid{grid-template-columns:1fr 1fr}.side{grid-template-columns:1fr 1fr}.brand{font-size:26px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.side{grid-template-columns:1fr}.top{font-size:11px}.breaking{padding:9px 4%;font-size:12px}.wrap{padding:0 12px}}
+</style></head>
+<body>
+<div class="top"><span id="today">آج کی خبریں</span><span>آپ کی آواز، دنیا بھر کی خبریں</span></div>
+<header><div><div class="brand">NEXA <span>NEWS</span></div><div class="tag">تازہ ترین خبریں — پاکستان اور دنیا بھر سے</div></div>
+<div class="search"><input id="search" placeholder="خبر تلاش کریں..." oninput="render()"><button onclick="document.getElementById('search').focus()">تلاش</button></div></header>
+<nav id="nav"><button class="active" onclick="filter('تمام خبریں',this)">تمام خبریں</button><button onclick="filter('پاکستان',this)">پاکستان</button><button onclick="filter('دنیا',this)">دنیا</button><button onclick="filter('کھیل',this)">کھیل</button><button onclick="filter('ٹیکنالوجی',this)">ٹیکنالوجی</button><button onclick="filter('موسم',this)">موسم</button></nav>
+<div class="breaking"><strong>بریکنگ نیوز</strong><div class="ticker"><span id="ticker">NEXA NEWS ڈیمو — تازہ سرخیاں یہاں دکھائی جائیں گی۔</span></div></div>
+<main class="wrap">
+<section class="hero"><article class="lead"><span class="pill">اہم خبر</span><h1>خوش آمدید NEXA NEWS میں</h1><p>پاکستان، دنیا، کھیل اور ٹیکنالوجی کی خبریں ایک ہی جگہ۔ یہ آپ کی نیوز ویب سائٹ کا قابلِ آزمائش ڈیمو ہے۔</p></article><div class="side" id="topStories"></div></section>
+<div class="section-head"><h2 id="heading">تازہ ترین خبریں</h2><button class="adminbtn" onclick="openAdmin()">+ خبر شامل کریں</button></div>
+<section class="grid" id="news"></section><div class="empty" id="empty">اس کیٹیگری میں فی الحال کوئی خبر موجود نہیں۔</div>
+</main>
+<footer><div class="brand">NEXA <span>NEWS</span></div><p>یہ ایک ڈیمو نیوز پورٹل ہے۔ اصل لائیو خبریں دکھانے کے لیے مستند نیوز فیڈ یا API منسلک کرنا ہوگا۔</p><small>© 2026 NEXA NEWS — Demo Version</small></footer>
+<div class="modal" id="modal"><div class="panel"><h2>ایڈمن — نئی خبر شامل کریں</h2><label>خبر کی سرخی</label><input id="title" placeholder="خبر کی سرخی لکھیں"><label>کیٹیگری</label><select id="cat"><option>پاکستان</option><option>دنیا</option><option>کھیل</option><option>ٹیکنالوجی</option><option>موسم</option></select><label>مختصر تفصیل</label><textarea id="desc" placeholder="خبر کی تفصیل لکھیں"></textarea><div class="actions"><button class="adminbtn" onclick="addNews()">خبر شائع کریں</button><button class="secondary" onclick="closeAdmin()">بند کریں</button></div><small>ڈیمو میں خبر اسی براؤزر کے موجودہ سیشن میں شامل ہوگی۔</small></div></div>
+<script>
+const initial=[
+{cat:"پاکستان",title:"پاکستان کی اہم خبریں — ڈیمو سرخی",desc:"یہ نمونہ خبر ہے۔ ایڈمن پینل سے اپنی خبر شامل کر کے ویب سائٹ کا تجربہ کریں۔"},
+{cat:"دنیا",title:"دنیا بھر کی تازہ صورتحال",desc:"بین الاقوامی خبروں کے لیے یہ سیکشن تیار ہے۔ اصل خبر فیڈ ابھی منسلک نہیں۔"},
+{cat:"کھیل",title:"کھیلوں کی دنیا سے تازہ اپڈیٹ",desc:"کرکٹ اور دیگر کھیلوں کی خبریں یہاں دکھائی جا سکتی ہیں۔"},
+{cat:"ٹیکنالوجی",title:"ٹیکنالوجی کی نئی پیش رفت",desc:"ٹیکنالوجی اور ڈیجیٹل دنیا کی اہم اپڈیٹس اس حصے میں آئیں گی۔"},
+{cat:"موسم",title:"موسم کی تازہ صورتحال",desc:"شہر کے حساب سے لائیو موسم دکھانے کے لیے ویدر API درکار ہوگا۔"}
+];
+let stories=[...initial], active="تمام خبریں";
+document.getElementById("today").textContent=new Date().toLocaleDateString("ur-PK",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+function filter(c,b){active=c;document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("heading").textContent=c==="تمام خبریں"?"تازہ ترین خبریں":c+" کی خبریں";render()}
+function render(){let q=document.getElementById("search").value.trim().toLowerCase();let list=stories.filter(s=>(active==="تمام خبریں"||s.cat===active)&&(!q||(s.title+s.desc+s.cat).toLowerCase().includes(q)));document.getElementById("news").innerHTML=list.map((s,i)=>`<article class="card"><div class="thumb">${({پاکستان:"🇵🇰",دنیا:"🌍",کھیل:"🏏",ٹیکنالوجی:"💻",موسم:"🌤️"})[s.cat]||"📰"}</div><div class="cardbody"><span class="category">${s.cat}</span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><div class="meta" style="margin-top:12px">NEXA NEWS • ڈیمو</div></div></article>`).join("");document.getElementById("empty").style.display=list.length?"none":"block";document.getElementById("topStories").innerHTML=stories.slice(0,2).map(s=>`<article><small>${s.cat} • اہم اپڈیٹ</small><h3>${esc(s.title)}</h3></article>`).join("");document.getElementById("ticker").textContent=stories.slice(0,4).map(s=>s.title).join("  •  ")}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openAdmin(){document.getElementById("modal").style.display="block"}function closeAdmin(){document.getElementById("modal").style.display="none"}
+function addNews(){let title=document.getElementById("title").value.trim(),desc=document.getElementById("desc").value.trim(),cat=document.getElementById("cat").value;if(!title||!desc){alert("سرخی اور تفصیل دونوں لکھیں۔");return}stories.unshift({cat,title,desc});document.getElementById("title").value="";document.getElementById("desc").value="";closeAdmin();active="تمام خبریں";document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelector("nav button").classList.add("active");render()}
+render();
+</script></body></html>
